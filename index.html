@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Entrada — Sala de Estudo</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --accent:#3b82f6;
+      --text:#0f172a;
+      --muted:#64748b;
+      --success:#22c55e;
+      --error:#ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{
+      height:100%;
+      width:100%;
+      background:var(--bg);
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+    }
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    main{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      grid-template-rows:repeat(2, 1fr);
+      gap:1vw;
+      width:100vw;
+      height:100vh;
+      padding:1vw;
+    }
+    button.action{
+      font-size:clamp(1rem,2.5vw,2rem);
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(180deg,rgba(59,130,246,0.12),rgba(59,130,246,0.06));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      transition:transform .1s ease, box-shadow .15s ease;
+      cursor:pointer;
+    }
+    button.action:active{transform:scale(0.98)}
+    .icon{font-size:clamp(2rem,4vw,3rem);margin-bottom:0.5em}
+
+    @keyframes flashGreen {
+      0%,50% { background-color: var(--success); color: white; }
+      100% { background:linear-gradient(180deg,rgba(59,130,246,0.12),rgba(59,130,246,0.06)); color: var(--text); }
+    }
+    @keyframes flashRed {
+      0%,50% { background-color: var(--error); color: white; }
+      100% { background:linear-gradient(180deg,rgba(59,130,246,0.12),rgba(59,130,246,0.06)); color: var(--text); }
+    }
+    .flash { animation: flashGreen 0.8s ease; }
+    .flash-red { animation: flashRed 0.8s ease; }
+  </style>
+</head>
+<body>
+  <main role="main">
+    <button class="action" id="btn1" aria-label="estudo autonumo">
+      <span class="icon">📚</span>
+      <span>estudo autonumo</span>
+    </button>
+
+    <button class="action" id="btn2" aria-label="prahf">
+      <span class="icon">📝</span>
+      <span>prahf</span>
+    </button>
+
+    <button class="action" id="btn3" aria-label="saida sala de aula">
+      <span class="icon">🚪</span>
+      <span>saida sala de aula</span>
+    </button>
+
+    <button class="action" id="btn4" aria-label="elementos avaliação">
+      <span class="icon">🔎</span>
+      <span>elementos avaliação</span>
+    </button>
+
+    <button class="action" id="btn5" aria-label="outros">
+      <span class="icon">⋯</span>
+      <span>outros</span>
+    </button>
+
+    <button class="action" id="btn6" aria-label="melhoria futura">
+      <span class="icon">🚧</span>
+      <span>melhoria futura</span>
+    </button>
+  </main>
+
+  <!-- Inicializar o Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDrqIWpFXrhjSLtX4dHwxOw5yVso_S3Eb0",
+      authDomain: "sala-de-estu.firebaseapp.com",
+      projectId: "sala-de-estu",
+      storageBucket: "sala-de-estu.firebasestorage.app",
+      messagingSenderId: "216645754551",
+      appId: "1:216645754551:web:e7f96b65035cb002353732"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    console.log("Firebase inicializado com sucesso!", app);
+  </script>
+
+  <!-- Script principal do site -->
+  <script>
+    const greenButtons = ['btn1','btn2','btn3','btn4','btn5'];
+    const redButton = 'btn6';
+
+    greenButtons.forEach(id => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener('click', () => {
+        el.classList.add('flash');
+        setTimeout(()=>{
+          el.classList.remove('flash');
+        }, 800);
+      });
+    });
+
+    const elRed = document.getElementById(redButton);
+    elRed.addEventListener('click', () => {
+      elRed.classList.add('flash-red');
+      setTimeout(()=>{
+        elRed.classList.remove('flash-red');
+      }, 800);
+    });
+  </script>
+</body>
+</html>
